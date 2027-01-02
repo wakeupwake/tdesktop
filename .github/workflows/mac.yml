@@ -6,7 +6,6 @@ on:
     branches-ignore:
       - public-canary
       - private-canary
-      - 'private-ci/**'
       - 'private-ci-*'
       - 'win7-gate-*'
     paths-ignore:
@@ -47,7 +46,7 @@ jobs:
 
   macos:
     name: MacOS
-    runs-on: ${{ (github.event_name == 'pull_request' || startsWith(github.ref, 'refs/tags/') || github.ref == 'refs/heads/nightly') && 'depot-macos-latest' || 'macos-latest' }}
+    runs-on: macos-15-intel
 
     strategy:
       matrix:
@@ -81,7 +80,7 @@ jobs:
 
           sudo xcode-select -s /Applications/Xcode.app/Contents/Developer
 
-          sudo sed -i '' '/CMAKE_${lang}_FLAGS_DEBUG_INIT/s/ -g//' /opt/homebrew/share/cmake/Modules/Compiler/GNU.cmake
+          sudo sed -i '' '/CMAKE_${lang}_FLAGS_DEBUG_INIT/s/ -g//' $(brew --prefix)/share/cmake/Modules/Compiler/GNU.cmake
 
       - name: Libraries cache.
         id: cache-libs
